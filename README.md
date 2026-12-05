@@ -1,3 +1,4 @@
+
 # Segunda oportunidad – Caso 06: Restaurante
 
 **Cliente:** Restaurante (datos inventados).
