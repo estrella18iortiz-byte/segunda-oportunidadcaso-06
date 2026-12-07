@@ -1,0 +1,11 @@
+folio_venta,fecha,platillo,cantidad
+V-0001,2026-12-07,Tacos de bistec (3),40
+V-0002,2026-12-07,Sopa de fideo,20
+V-0003,2026-12-07,Enchiladas verdes (3),5
+V-0004,2026-12-07,Gorditas de chicharrón (2),8
+V-0005,2026-12-07,Sopes (2),4
+V-0006,2026-12-07,Pozole,3
+V-0007,2026-12-07,Sopes (2),
+V-0008,07/12/2026,Sopa de fideo,2
+V-0002,2026-12-07,Sopa de fideo,20
+V-0009,2026-12-07,Tacos de bistec (3),-1
