@@ -6,7 +6,7 @@ Datos de ejemplo (inventados) para los dos procesos del caso 06.
 
 | Archivo | Qué guarda | Lo usa |
 |---|---|---|
-| `inventario.csv` | Insumos: unidad (kg o pieza), gramos por pieza, % de merma, existencia actual, punto de reorden y proveedor | P1 (descuenta existencia) y P2 (revisa punto de reorden) |
+| `inventario.csv` | Insumos: unidad (kg o pieza), gramos por pieza, % de merma, existencia actual, punto de reorden, proveedor y factor de pedido (vacío = 2; Verdulería 1.5) | P1 (descuenta existencia) y P2 (revisa punto de reorden y calcula cuánto pedir) |
 | `recetas.csv` | Gramos de cada insumo por orden de cada platillo | P1 |
 
 ## Restricción 1: merma

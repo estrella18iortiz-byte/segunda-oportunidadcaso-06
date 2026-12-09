@@ -20,7 +20,7 @@ Las reglas son **del negocio** (cómo trabaja la fonda), no del sistema. Los req
 | **RN-02** | **Restricción 2 (merma):** cada insumo tiene su % de merma. Lo que se gasta en realidad es: gramos reales = gramos de receta ÷ (1 − merma). |
 | **RN-03** | Lo que se descuenta de un insumo = gramos de receta × órdenes vendidas, con merma (RN-02) y convertido (RN-01). |
 | **RN-04** | Un insumo llega a su punto de reorden cuando su existencia es **menor o igual** a su punto de reorden. |
-| **RN-05** | Cantidad a pedir = (2 × punto de reorden) − existencia, redondeada hacia arriba a kg o pieza entera. |
+| **RN-05** | Cantidad a pedir = (factor de pedido × punto de reorden) − existencia, redondeada hacia arriba a kg o pieza entera. El factor está en la columna `factor_pedido` del inventario: la Verdulería tiene 1.5 y si está vacío se usa 2. *(Cambiada en la revisión 2, ver [6-cambio.md](6-cambio.md). Antes: 2 × punto de reorden − existencia.)* |
 | **RN-06** | Los pedidos se agrupan por proveedor: un solo pedido por proveedor con todos sus insumos que llegaron al punto de reorden. |
 | **RN-07** | Cada venta se identifica por su `folio_venta`. Un folio ya procesado no se vuelve a descontar. |
 | **RN-08** | No se genera otro pedido de un insumo que ya tiene un pedido pendiente (no surtido). |

@@ -13,6 +13,7 @@ const CARPETA_ENTRADA = 'ventas_entrada';
 const CARPETA_PROCESADAS = 'ventas_procesadas';
 const CARPETA_ERROR = 'ventas_con_error';
 const ENCABEZADOS_VENTAS = ['folio_venta', 'fecha', 'platillo', 'cantidad'];
+const FACTOR_PEDIDO_NORMAL = 2;   // RN-05: si la columna factor_pedido está vacía, se pide 2 × reorden − existencia
 
 // Buffers: se juntan las filas y se escriben al final (más rápido)
 let BITACORA = [];
@@ -240,9 +241,11 @@ function procesoP2(insumosBajos, ejecucion) {
   registrar(ejecucion, '-', 'fin P2', Object.keys(porProveedor).length + ' proveedor(es) por pedir, ' + nuevos.length + ' línea(s) guardadas en pedidos');
 }
 
-// Cantidad a pedir (RN-05): (2 × punto de reorden) − existencia, hacia arriba a kg o pieza entera
+// Cantidad a pedir (RN-05, cambiada en la revisión 2):
+// (factor_pedido × punto de reorden) − existencia, hacia arriba a kg o pieza entera.
+// El factor sale de la hoja inventario; vacío = 2 (la regla de antes).
 function cantidadAPedir(insumo) {
-  return Math.ceil(redondear(2 * insumo.reorden - insumo.existencia));
+  return Math.ceil(redondear(insumo.factor * insumo.reorden - insumo.existencia));
 }
 
 function enviarPedido(id, proveedor, correo, lineas) {
@@ -296,6 +299,7 @@ function leerInventario() {
       merma: Number(f[col('merma_pct')]) || 0,
       existencia: Number(f[col('existencia')]) || 0,
       reorden: Number(f[col('punto_reorden')]) || 0,
+      factor: Number(f[col('factor_pedido')]) || FACTOR_PEDIDO_NORMAL,   // si no hay columna o está vacía → 2
       proveedor: String(f[col('proveedor')])
     };
   }

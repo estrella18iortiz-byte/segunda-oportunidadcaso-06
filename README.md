@@ -18,5 +18,5 @@
 | 3. Requisitos | [3-requisitos.md](3-requisitos.md) |
 | 4. Planos | [4-planos.md](4-planos.md) |
 | 5. Herramientas | [5-herramientas.md](5-herramientas.md) |
-| 6. Construcción | [flujo/](flujo/Codigo.gs) · [pruebas/](pruebas/README.md) · 6-cambio.md (pendiente) |
+| 6. Construcción | [flujo/](flujo/Codigo.gs) · [pruebas/](pruebas/README.md) · [6-cambio.md](6-cambio.md) |
 | 7. Calidad | [7-calidad.md](7-calidad.md) |
