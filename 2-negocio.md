@@ -60,21 +60,21 @@ Una operación es **el cierre diario**: se descuentan los insumos de lo vendido 
 | Tarea | Cálculo | Tiempo |
 |---|---|---|
 | Contar platillos vendidos por tipo | Revisar las notas del día | 10 min |
-| Calcular insumos usados | 5 platillos × 5 insumos = 25 cálculos × 1.5 min | 38 min |
-| Actualizar el inventario | 15 insumos × 1 min | 15 min |
-| Revisar punto de reorden | 15 insumos × 0.5 min | 8 min |
+| Calcular insumos usados | 21 renglones de receta (5 platillos, `recetas.csv`) = 21 cálculos × 1.5 min | 32 min |
+| Actualizar el inventario | 12 insumos × 1 min | 12 min |
+| Revisar punto de reorden | 12 insumos × 0.5 min | 6 min |
 | Armar y enviar pedidos | 4 proveedores × 5 min | 20 min |
-| **Total por cierre** | | **≈ 91 min** |
+| **Total por cierre** | | **≈ 80 min** |
 
-**Al mes:** 91 min × 26 cierres = 2,366 min ≈ **39.4 horas**.
+**Al mes:** 80 min × 26 cierres = 2,080 min ≈ **34.7 horas**.
 
 ### Dato 3. Errores
 
 | Paso | Cálculo | Resultado |
 |---|---|---|
-| Cálculos a mano por cierre | 25 conversiones + 15 actualizaciones | 40 |
-| Cálculos a mano al mes | 40 × 26 | 1,040 |
-| Errores estimados | Se supone 1 error por cada 50 cálculos (2 %): olvidar la merma, confundir gramos con kilos o escribir mal un número | 1,040 × 0.02 ≈ **21 errores al mes** |
+| Cálculos a mano por cierre | 21 conversiones + 12 actualizaciones | 33 |
+| Cálculos a mano al mes | 33 × 26 | 858 |
+| Errores estimados | Se supone 1 error por cada 50 cálculos (2 %): olvidar la merma, confundir gramos con kilos o escribir mal un número | 858 × 0.02 ≈ **17 errores al mes** |
 
 **Consecuencia:** pedidos de más (dinero tirado) o de menos (se acaba un insumo y no se puede vender un platillo).
 
@@ -83,8 +83,8 @@ Una operación es **el cierre diario**: se descuentan los insumos de lo vendido 
 | Dato | Valor actual (a mano) |
 |---|---|
 | Operaciones al mes | 26 cierres (3,900 platillos y ≈ 35 pedidos) |
-| Tiempo por operación | ≈ 91 min (≈ 39.4 h al mes) |
-| Errores | ≈ 21 al mes (2 %) |
+| Tiempo por operación | ≈ 80 min (≈ 34.7 h al mes) |
+| Errores | ≈ 17 al mes (2 %) |
 
 ---
 
@@ -99,10 +99,10 @@ Se usa el salario mínimo porque es lo menos que se puede pagar legalmente a un 
 | Paso | Cálculo | Resultado |
 |---|---|---|
 | Sueldo por hora | $315.04 ÷ 8 h | $39.38 |
-| Horas al mes a mano | 91 min × 26 | 39.4 h |
+| Horas al mes a mano | 80 min × 26 | 34.7 h |
 | Horas que quedan con la automatización | Revisar el correo de excepciones: 5 min × 26 | 2.2 h |
-| Horas ahorradas | 39.4 − 2.2 | **37.2 h al mes** |
-| **Ahorro en dinero** | 37.2 h × $39.38 | **≈ $1,465 al mes** |
-| Ahorro al año | $1,465 × 12 | ≈ $17,580 |
+| Horas ahorradas | 34.7 − 2.2 | **32.5 h al mes** |
+| **Ahorro en dinero** | 32.5 h × $39.38 | **≈ $1,280 al mes** |
+| Ahorro al año | $1,280 × 12 | ≈ $15,360 |
 
-**Otros beneficios:** los errores bajan de ≈ 21 al mes a casi 0, porque el flujo siempre convierte las unidades y aplica la merma; no se olvidan pedidos; y el encargado usa las horas ahorradas en otras tareas. La herramienta se usará en su plan gratuito (ver Misión 5), así que no agrega costo.
+**Otros beneficios:** los errores bajan de ≈ 17 al mes a casi 0, porque el flujo siempre convierte las unidades y aplica la merma; no se olvidan pedidos; y el encargado usa las horas ahorradas en otras tareas. La herramienta se usará en su plan gratuito (ver Misión 5), así que no agrega costo.

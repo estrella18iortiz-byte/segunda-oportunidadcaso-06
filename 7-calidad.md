@@ -4,7 +4,7 @@
 
 Las pruebas se corren de dos formas:
 
-- **Local (repetible):** `npm test` corre el código real de `flujo/Codigo.gs` con Drive, Sheets y Gmail simulados ([`pruebas/correr_pruebas.js`](pruebas/correr_pruebas.js)). Resultado actual: **24 de 24 pruebas pasan**.
+- **Local (repetible):** `npm test` corre el código real de `flujo/Codigo.gs` con Drive, Sheets y Gmail simulados ([`pruebas/correr_pruebas.js`](pruebas/correr_pruebas.js)). Resultado actual: **27 de 27 pruebas pasan**.
 - **En la nube:** se sube el CSV a la carpeta `ventas_entrada` de Drive, el activador lo procesa solo y se revisan la hoja **Fonda Doña Sofi**, Gmail y la bitácora.
 
 ---
@@ -74,9 +74,9 @@ Comparados con los datos de la [Misión 2](2-negocio.md).
 
 | Indicador | Antes (a mano) | Después (automatizado) | Mejora |
 |---|---|---|---|
-| Tiempo por operación (cierre diario) | ≈ 91 min | ≈ 5 min del gerente para revisar el correo de excepciones; el flujo corre solo | ≈ **−95 %** (≈ 37 h al mes) |
-| Errores de cálculo | ≈ 21 al mes (2 % de 1,040 cálculos) | **0** en las pruebas: las 12 existencias de la prueba 01 coinciden en la nube y pasan 24 de 24 pruebas locales | **−100 %** en las pruebas |
-| Propio: tiempo desde la venta hasta que el proveedor recibe el pedido | Al final del cierre: ≈ 91 min, y solo si no se olvida | **≈ 5 min** (5:14 → 5:19); sin pedidos duplicados en la segunda corrida | ≈ **−95 %** |
+| Tiempo por operación (cierre diario) | ≈ 80 min | ≈ 5 min del gerente para revisar el correo de excepciones; el flujo corre solo | ≈ **−94 %** (≈ 32.5 h al mes) |
+| Errores de cálculo | ≈ 17 al mes (2 % de 858 cálculos) | **0** en las pruebas: las 12 existencias de la prueba 01 coinciden en la nube y pasan 27 de 27 pruebas locales | **−100 %** en las pruebas |
+| Propio: tiempo desde la venta hasta que el proveedor recibe el pedido | Al final del cierre: ≈ 80 min, y solo si no se olvida | **≈ 5 min** (5:14 → 5:19); sin pedidos duplicados en la segunda corrida | ≈ **−94 %** |
 
 ---
 
