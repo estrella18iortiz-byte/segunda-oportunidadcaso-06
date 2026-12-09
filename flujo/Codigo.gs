@@ -41,7 +41,7 @@ function revisarCarpeta() {
     const archivos = entrada.getFiles();
     if (!archivos.hasNext()) return;                   // no hay nada nuevo: termina sin escribir
 
-    const ejecucion = Utilities.formatDate(new Date(), 'America/Mexico_City', 'yyyyMMdd-HHmmss');
+    const ejecucion = Utilities.formatDate(new Date(), SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'yyyyMMdd-HHmmss');   // misma zona horaria que la hoja
     BITACORA = [];
     EXCEPCIONES = [];
     YA_AVISADAS = leerExcepcionesAvisadas();

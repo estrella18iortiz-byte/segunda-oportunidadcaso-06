@@ -95,7 +95,7 @@ function crearMundo({ inventario = 'datos/inventario.csv', propiedades } = {}) {
   const contexto = {
     console,
     Logger: { log: () => {} },
-    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: hoja }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: hoja, getSpreadsheetTimeZone: () => 'America/Mexico_City' }) },
     DriveApp: { getFoldersByName: n => iterador(carpetas[n] ? [carpeta(n)] : []) },
     MailApp: { sendEmail: (para, asunto, cuerpo, opciones = {}) => correos.push({ para, asunto, cuerpo, cc: opciones.cc }) },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock: () => {} }) },
