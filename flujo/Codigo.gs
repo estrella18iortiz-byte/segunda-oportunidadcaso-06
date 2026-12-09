@@ -1,7 +1,8 @@
 /**
  * Caso 06 · Restaurante · Fonda Doña Sofi
  * Proceso 1: descuenta del inventario los insumos de las ventas del día.
- * Proceso 2: (se completa después) pedidos a proveedores.
+ * Proceso 2: cuando un insumo llega a su punto de reorden, manda un pedido por
+ *             proveedor (correo con copia al gerente) y lo guarda en "pedidos".
  *
  * Disparador: un activador por tiempo ejecuta revisarCarpeta() cada 5 minutos.
  * Si hay un CSV en la carpeta "ventas_entrada", lo procesa.
@@ -47,7 +48,12 @@ function revisarCarpeta() {
     registrar(ejecucion, '-', 'disparador', 'Inicia P1');
 
     while (archivos.hasNext()) {
-      procesarArchivo(archivos.next(), ejecucion);
+      const archivo = archivos.next();
+      try {
+        procesarArchivo(archivo, ejecucion);
+      } catch (e) {                                    // un archivo con falla no detiene a los demás (RNF-01)
+        apartarArchivo(archivo, ejecucion, 'Error al procesar el archivo: ' + e.message);
+      }
     }
 
     // Paso P1 → P2: insumos que quedaron en o bajo su punto de reorden (RN-04, RF-11)
@@ -122,7 +128,13 @@ function procesarArchivo(archivo, ejecucion) {
 
     // Cálculo: receta × cantidad, con merma y conversión (RF-06, RF-07, RF-08)
     const cantidad = Number(cantidadTxt);
-    const consumo = calcularConsumo(recetas[clave(platillo)], cantidad, inventario);
+    let consumo;
+    try {
+      consumo = calcularConsumo(recetas[clave(platillo)], cantidad, inventario);
+    } catch (e) {                                      // p. ej. receta con un insumo que no existe (RNF-01)
+      excepcion(ejecucion, nombre, folio, e.message);
+      continue;
+    }
 
     // ¿Alcanza la existencia? (RN-10, RF-10)
     const falta = Object.keys(consumo).filter(k => inventario[k].existencia < consumo[k]);
@@ -179,7 +191,7 @@ function calcularConsumo(receta, cantidad, inventario) {
 }
 
 // =====================================================================
-// 4. PROCESO 2 (por ahora solo recibe la lista; se completa en el siguiente paso)
+// 4. PROCESO 2: pedidos a proveedores (arranca solo al terminar el P1)
 // =====================================================================
 function procesoP2(insumosBajos, ejecucion) {
   if (!insumosBajos.length) {
@@ -187,7 +199,82 @@ function procesoP2(insumosBajos, ejecucion) {
     return;
   }
   registrar(ejecucion, '-', 'P2', 'Recibe: ' + insumosBajos.map(i => i.nombre + ' (' + i.existencia + ' ' + i.unidad + ')').join(', '));
-  // TODO (Misión 6): calcular cantidad a pedir, agrupar por proveedor y enviar correos.
+
+  // Agrupar por proveedor los insumos que NO tienen pedido pendiente (RN-06, RN-08)
+  const pendientes = leerPedidosPendientes();
+  const porProveedor = {};
+  insumosBajos.forEach(i => {
+    if (pendientes.has(clave(i.nombre))) {
+      registrar(ejecucion, i.nombre, 'P2 ya pedido', 'Tiene un pedido pendiente, no se vuelve a pedir');
+      return;
+    }
+    (porProveedor[i.proveedor] = porProveedor[i.proveedor] || [])
+      .push({ insumo: i.nombre, cantidad: cantidadAPedir(i), unidad: i.unidad });
+  });
+
+  // Un correo por proveedor (RF-13)
+  const nuevos = [];
+  Object.keys(porProveedor).forEach((proveedor, n) => {
+    const lineas = porProveedor[proveedor];
+    const id = 'P-' + ejecucion + '-' + (n + 1);
+    const correo = correoProveedor(proveedor);
+    if (!correo) {                                     // se avisa y se reintenta en la siguiente corrida
+      excepcion(ejecucion, 'pedidos', proveedor, 'Proveedor sin correo en las propiedades del script (' + nombrePropiedad(proveedor) + ')');
+      return;
+    }
+    try {
+      enviarPedido(id, proveedor, correo, lineas);
+    } catch (e) {
+      excepcion(ejecucion, 'pedidos', proveedor, 'No se pudo enviar el pedido: ' + e.message);
+      return;
+    }
+    const hoy = new Date();
+    lineas.forEach(l => nuevos.push([id, hoy, proveedor, l.insumo, l.cantidad, l.unidad, 'pendiente']));
+    registrar(ejecucion, id, 'P2 pedido', proveedor + ': ' + lineas.map(l => l.cantidad + ' ' + l.unidad + ' de ' + l.insumo).join(', '));
+  });
+
+  if (nuevos.length) {
+    const hp = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('pedidos');
+    hp.getRange(hp.getLastRow() + 1, 1, nuevos.length, 7).setValues(nuevos);
+  }
+  registrar(ejecucion, '-', 'fin P2', Object.keys(porProveedor).length + ' proveedor(es) por pedir, ' + nuevos.length + ' línea(s) guardadas en pedidos');
+}
+
+// Cantidad a pedir (RN-05): (2 × punto de reorden) − existencia, hacia arriba a kg o pieza entera
+function cantidadAPedir(insumo) {
+  return Math.ceil(redondear(2 * insumo.reorden - insumo.existencia));
+}
+
+function enviarPedido(id, proveedor, correo, lineas) {
+  const lista = lineas.map(l => '• ' + l.insumo + ': ' + l.cantidad + ' ' + l.unidad).join('\n');
+  MailApp.sendEmail(correo,
+    'Fonda Doña Sofi · Pedido ' + id,
+    'Hola, ' + proveedor + ':\n\nLes pedimos lo siguiente:\n\n' + lista +
+    '\n\nGracias.\nFonda Doña Sofi',
+    { cc: correoGerente() });
+}
+
+// Insumos con un pedido en estado "pendiente" (RN-08). El gerente cambia el estado a "surtido" al recibirlo.
+function leerPedidosPendientes() {
+  const datos = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('pedidos').getDataRange().getValues();
+  const enc = datos[0].map(String);
+  const cInsumo = enc.indexOf('insumo');
+  const cEstado = enc.indexOf('estado');
+  const pendientes = new Set();
+  for (let r = 1; r < datos.length; r++) {
+    if (clave(datos[r][cEstado]) === 'pendiente') pendientes.add(clave(datos[r][cInsumo]));
+  }
+  return pendientes;
+}
+
+// El correo de cada proveedor vive en las propiedades del script, no en el código (RNF-02)
+// Ejemplo: "Tortilleria/molino" → CORREO_TORTILLERIA_MOLINO
+function nombrePropiedad(proveedor) {
+  return 'CORREO_' + clave(proveedor).toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+}
+
+function correoProveedor(proveedor) {
+  return PropertiesService.getScriptProperties().getProperty(nombrePropiedad(proveedor));
 }
 
 // =====================================================================
@@ -242,8 +329,13 @@ function leerFoliosProcesados() {
 // =====================================================================
 // 6. EXCEPCIONES, AVISOS Y BITÁCORA
 // =====================================================================
+// Clave de una excepción: así se sabe si ya se avisó (una sola función para las dos lecturas)
+function claveExcepcion(archivo, folio, motivo) {
+  return (folio === '(archivo completo)' ? archivo : folio) + '|' + motivo;
+}
+
 function excepcion(ejecucion, archivo, folio, motivo) {
-  const k = folio === '(archivo completo)' ? archivo + '|' + motivo : folio + '|' + motivo;
+  const k = claveExcepcion(archivo, folio, motivo);
   if (YA_AVISADAS.has(k)) {                         // no duplicar avisos
     registrar(ejecucion, folio, 'excepción repetida', 'Ya se había avisado: ' + motivo);
     return;
@@ -261,21 +353,25 @@ function apartarArchivo(archivo, ejecucion, motivo) {
 function leerExcepcionesAvisadas() {
   const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('excepciones');
   if (hoja.getLastRow() < 2) return new Set();
-  return new Set(hoja.getRange(2, 2, hoja.getLastRow() - 1, 3).getValues().map(([archivo, folio, motivo]) =>
-    folio === '(archivo completo)' ? archivo + '|' + motivo : folio + '|' + motivo));
+  return new Set(hoja.getRange(2, 2, hoja.getLastRow() - 1, 3).getValues()
+    .map(([archivo, folio, motivo]) => claveExcepcion(archivo, String(folio), String(motivo))));
 }
 
 // Aviso al gerente (RF-04): solo si hubo excepciones
 function avisarExcepciones(ejecucion) {
   if (!EXCEPCIONES.length) return;
-  const correo = PropertiesService.getScriptProperties().getProperty('CORREO_GERENTE')
-    || Session.getEffectiveUser().getEmail();
+  const correo = correoGerente();
   const lista = EXCEPCIONES.map(e => '• ' + e[2] + ' (' + e[1] + '): ' + e[3]).join('\n');
   MailApp.sendEmail(correo,
     'Fonda Doña Sofi · ' + EXCEPCIONES.length + ' excepción(es) en las ventas',
     'Ejecución ' + ejecucion + '\n\nEstas ventas se apartaron y NO se descontaron:\n\n' + lista +
     '\n\nEl resto de las ventas sí se procesó. Detalle en la pestaña "excepciones".');
   registrar(ejecucion, '-', 'aviso', 'Correo de excepciones enviado al gerente');
+}
+
+function correoGerente() {
+  return PropertiesService.getScriptProperties().getProperty('CORREO_GERENTE')
+    || Session.getEffectiveUser().getEmail();
 }
 
 function registrar(ejecucion, registro, paso, resultado) {
