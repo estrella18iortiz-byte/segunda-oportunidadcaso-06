@@ -23,3 +23,53 @@ Inventario inicial: el de `datos/inventario.csv`.
 **Además:** 4 filas en `excepciones`, 1 correo de excepciones al gerente, 5 filas en `ventas_procesadas`, el archivo pasa a `ventas_procesadas` y la bitácora muestra «P2 · Recibe: Bistec de res».
 
 **Segunda corrida (mismo archivo):** las existencias no cambian; los 5 folios salen como «duplicado»; las 4 excepciones salen como «excepción repetida» y **no** se manda otro correo.
+
+---
+
+## Cómo correr todas las pruebas (se pueden repetir)
+
+```
+npm test
+```
+
+(o `node pruebas/correr_pruebas.js`). El script carga el código real de `flujo/Codigo.gs`, simula Drive, Sheets y Gmail, y revisa cada requisito. Al final imprime la tabla de resultados y cuántas pruebas pasan. Los correos de la prueba son inventados (`@ejemplo.com`).
+
+## Prueba 02 · `ventas_prueba_02.csv` · existencia insuficiente (RF-10)
+
+| Folio | Qué prueba | Resultado esperado |
+|---|---|---|
+| V-0201 | 100 tacos: piden 13.333 kg de bistec y solo hay 8 | Excepción «Existencia insuficiente de: Bistec de res»; el bistec sigue en 8 |
+| V-0202 | 2 sopas de fideo | Se descuenta: fideo queda en 11.5 |
+
+## Prueba 03 · `ventas_prueba_03.csv` + `inventario_prueba_03.csv` · pedidos por proveedor (RF-13, RF-14)
+
+Inventario inicial: bistec 3.5, pollo 3.5 y queso 1.1 (el resto igual que `datos/`).
+
+| Folio | Qué prueba | Resultado esperado |
+|---|---|---|
+| V-0301 | 5 tacos | Bistec queda en 2.833 (≤ 3) → pedir ⌈6 − 2.833⌉ = **4 kg** |
+| V-0302 | 5 enchiladas | Pollo 2.912 (≤ 3) → **4 kg**; queso 0.942 (≤ 1) → ⌈2 − 0.942⌉ = **2 kg** |
+
+**Esperado:** exactamente 2 correos de pedido: Carnicería (bistec y pollo) y Cremería (queso), con copia al gerente; 3 filas en `pedidos` con estado `pendiente`; 0 correos de excepciones.
+**Segunda corrida:** 0 correos nuevos; la bitácora dice «P2 ya pedido».
+
+## Prueba 04 y 05 · archivos con otro formato (RF-03)
+
+| Archivo | Qué prueba | Resultado esperado |
+|---|---|---|
+| `ventas_prueba_04.txt` | No es CSV | Va a `ventas_con_error`; excepción «El archivo no es CSV» |
+| `ventas_prueba_05.csv` | Encabezados equivocados | Va a `ventas_con_error`; excepción «Encabezados incorrectos» |
+
+Los demás archivos de la misma corrida sí se procesan.
+
+## Prueba 150 · `ventas_prueba_150.csv` · eficiencia (RNF-04)
+
+150 ventas de 1 orden (30 de cada platillo). Todas se procesan, 0 excepciones, y la bitácora marca «Terminado». En la nube el tiempo se mide con la hora de la primera y la última fila de la bitácora.
+
+## Falla provocada · proveedor sin correo
+
+Si se borra la propiedad `CORREO_CARNICERIA`, el pedido no se envía ni se guarda, la bitácora muestra «Proveedor sin correo en las propiedades del script (CORREO_CARNICERIA)» y el flujo termina. Al volver a poner la propiedad, la siguiente corrida sí manda el pedido.
+
+## Propiedades del script que usa el flujo
+
+`CORREO_GERENTE`, `CORREO_CARNICERIA`, `CORREO_TORTILLERIA_MOLINO`, `CORREO_CREMERIA`, `CORREO_VERDULERIA` (Apps Script → Configuración del proyecto → Propiedades de la secuencia de comandos). Los valores no se suben al repositorio.
