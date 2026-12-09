@@ -53,6 +53,18 @@ Inventario inicial: bistec 3.5, pollo 3.5 y queso 1.1 (el resto igual que `datos
 **Esperado:** exactamente 2 correos de pedido: Carnicería (bistec y pollo) y Cremería (queso), con copia al gerente; 3 filas en `pedidos` con estado `pendiente`; 0 correos de excepciones.
 **Segunda corrida:** 0 correos nuevos; la bitácora dice «P2 ya pedido».
 
+## Prueba 07 · `ventas_prueba_07.csv` + `inventario_prueba_07.csv` · cambio de regla de la revisión 2
+
+Inventario inicial: el de `datos/` (con la columna `factor_pedido`: 1.5 en Verdulería, vacío en los demás), pero con bistec 3.5 y jitomate 3.2.
+
+| Folio | Qué prueba | Resultado esperado |
+|---|---|---|
+| V-0701 | 5 tacos | Bistec queda en 2.833 (≤ 3), factor vacío → 2 → ⌈6 − 2.833⌉ = **4 kg** (igual que antes) |
+| V-0702 | 5 sopas de fideo | Jitomate: 400 g ÷ 0.88 = 0.455 kg → queda en 2.745 (≤ 3), factor 1.5 → ⌈4.5 − 2.745⌉ = **2 kg** (con la regla vieja eran 4 kg) |
+
+**Esperado:** 2 correos de pedido: Carnicería (bistec 4 kg) y Verdulería (jitomate 2 kg).
+**T-18c:** la prueba 03 usa una hoja **sin** la columna `factor_pedido` y sigue pidiendo con 2×: el cambio no rompe lo que ya funcionaba.
+
 ## Prueba 04 y 05 · archivos con otro formato (RF-03)
 
 | Archivo | Qué prueba | Resultado esperado |

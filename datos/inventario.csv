@@ -1,13 +1,13 @@
-insumo,unidad,g_por_pieza,merma_pct,existencia,punto_reorden,proveedor
-Bistec de res,kg,,10,8,3,Carniceria
-Chicharron prensado,kg,,5,5,2,Carniceria
-Pechuga de pollo,kg,,15,8,3,Carniceria
-Tortilla de maiz,kg,,3,12,5,Tortilleria/molino
-Masa de maiz,kg,,5,12,5,Tortilleria/molino
-Queso fresco,kg,,5,3,1,Cremeria
-Crema,kg,,2,3,1,Cremeria
-Jitomate,kg,,12,7,3,Verduleria
-Cebolla,kg,,10,5,2,Verduleria
-Tomate verde,kg,,8,5,2,Verduleria
-Lechuga,pieza,500,20,8,3,Verduleria
-Fideo (paquete),pieza,200,0,12,5,Verduleria
+insumo,unidad,g_por_pieza,merma_pct,existencia,punto_reorden,proveedor,factor_pedido
+Bistec de res,kg,,10,8,3,Carniceria,
+Chicharron prensado,kg,,5,5,2,Carniceria,
+Pechuga de pollo,kg,,15,8,3,Carniceria,
+Tortilla de maiz,kg,,3,12,5,Tortilleria/molino,
+Masa de maiz,kg,,5,12,5,Tortilleria/molino,
+Queso fresco,kg,,5,3,1,Cremeria,
+Crema,kg,,2,3,1,Cremeria,
+Jitomate,kg,,12,7,3,Verduleria,1.5
+Cebolla,kg,,10,5,2,Verduleria,1.5
+Tomate verde,kg,,8,5,2,Verduleria,1.5
+Lechuga,pieza,500,20,8,3,Verduleria,1.5
+Fideo (paquete),pieza,200,0,12,5,Verduleria,1.5

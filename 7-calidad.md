@@ -37,6 +37,8 @@ Las pruebas se corren de dos formas:
 | T-14 | RNF-02 | Revisar todo el repositorio | Sin contraseñas, tokens ni correos reales | Local: 0 hallazgos | Sí |
 | T-15 | RNF-03 | Bitácora de cada corrida | Cada fila con fecha, registro, paso y resultado | **Nube:** 63 filas, todas con los 4 datos | Sí |
 | T-16 | RNF-04 | `ventas_prueba_150.csv` | 150 ventas procesadas, 0 excepciones | Local: 150/150 en milisegundos. Ver medición en la sección 3 | Sí |
+| T-18a/b | RF-12 (cambio de la revisión 2) | `ventas_prueba_07.csv` con `inventario_prueba_07.csv` | Jitomate 2.745 kg, factor 1.5 → ⌈4.5 − 2.745⌉ = **2 kg**; bistec con factor vacío sigue en **4 kg** | Local: igual que lo esperado. **Nube (9-dic 16:54):** correo a Verdulería «Jitomate: 2 kg» y fila `P-20261209-165450-1 · Verduleria · Jitomate · 2 · kg · pendiente`; el bistec ya tenía pedido pendiente → «P2 ya pedido» | Sí |
+| T-18c | RF-12 (cambio) | Prueba 03 con una hoja sin la columna `factor_pedido` | Sigue pidiendo con 2× (queso 2 kg) | Local: igual que lo esperado | Sí |
 | T-17 | RNF-01, RNF-03 | Borrar la propiedad `CORREO_CARNICERIA` | Excepción «Proveedor sin correo…», no se guarda el pedido y se reintenta | Local: igual que lo esperado | Sí |
 
 ---

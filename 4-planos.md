@@ -69,7 +69,7 @@ flowchart LR
 | CU-06 | Resta de la existencia; nunca deja negativos (RN-10) | Sistema |
 | CU-07 | Guarda la excepción con su motivo y manda un correo al gerente | Gerente, Gmail |
 | CU-08 | Al terminar el P1 busca insumos con existencia ≤ punto de reorden y llama al P2 (RN-04) | Sistema |
-| CU-09 | Cantidad = 2 × reorden − existencia, hacia arriba (RN-05) | Sistema |
+| CU-09 | Cantidad = factor × reorden − existencia, hacia arriba; factor 1.5 en Verdulería y 2 en los demás (RN-05) | Sistema |
 | CU-10 | Un correo por proveedor con todos sus insumos, copia al gerente (RN-06) | Proveedor, Gerente, Gmail |
 | CU-11 | No pide un insumo que ya tiene pedido `pendiente` (RN-08) | Sistema |
 | CU-12 | Deja fecha, registro, paso y resultado de cada paso | Sistema |
@@ -120,6 +120,7 @@ classDiagram
         +Number existencia
         +Number punto_reorden
         +String proveedor
+        +Number factor_pedido
         +convertir(gramos: Number) Number
         +enReorden() Boolean
         +cantidadAPedir() Integer
@@ -223,7 +224,7 @@ flowchart TD
         Q -- No --> Q1[Bitácora: no hay insumos por pedir]
         Q -- Sí --> R{¿El insumo ya tiene<br/>pedido pendiente? RN-08}
         R -- Sí --> R1[Bitácora: ya pedido, se omite]
-        R -- No --> S[Cantidad = 2 × reorden − existencia<br/>redondeada hacia arriba RN-05]
+        R -- No --> S[Cantidad = factor × reorden − existencia<br/>redondeada hacia arriba RN-05]
         S --> T[Agrupar por proveedor RN-06]
         R1 --> T
         T --> U{¿El proveedor tiene correo<br/>en las propiedades?}
@@ -310,7 +311,7 @@ Cada requisito llega hasta una prueba. Los archivos de prueba están en [`prueba
 | RF-09 Descuenta inventario | CU-06 | Insumo | `procesarArchivo()` → `guardarExistencias()` | T-07 · existencias finales de la prueba 01 |
 | RF-10 No deja negativos | CU-06, CU-07 | Insumo, Excepcion | revisión `falta` en `procesarArchivo()` | T-08 · prueba 02: venta que no alcanza queda en excepciones y la existencia no cambia |
 | RF-11 P1 dispara P2 | CU-08 | Ejecucion, Insumo | `revisarCarpeta()` → `procesoP2(bajos)` | T-09 · prueba 01: bitácora «P2 · Recibe: Bistec de res» |
-| RF-12 Cantidad a pedir | CU-09 | Insumo, Pedido | `cantidadAPedir()` (RN-05) | T-10 · bistec 2.667 kg, reorden 3 → 3.333 → **4 kg** |
+| RF-12 Cantidad a pedir | CU-09 | Insumo, Pedido | `cantidadAPedir()` (RN-05) | T-10 · bistec 2.667 kg, reorden 3 → 3.333 → **4 kg** · T-18a/b/c · jitomate con factor 1.5 → **2 kg** (cambio de la revisión 2) |
 | RF-13 Un pedido por proveedor | CU-10 | Proveedor, Pedido | `procesoP2()` → `enviarPedido()` (RN-06) | T-11 · prueba 03: 2 correos (Carnicería con 2 insumos, Cremería con 1) |
 | RF-14 No repite pedidos | CU-11 | Pedido | `leerPedidosPendientes()` (RN-08) | T-12 · segunda corrida de la prueba 03: 0 correos nuevos |
 | RNF-01 Fiabilidad | CU-02 … CU-12 | Ejecucion | `try / catch` por archivo y por venta | T-13 · prueba 01: llega a «Terminado» con errores y duplicados |

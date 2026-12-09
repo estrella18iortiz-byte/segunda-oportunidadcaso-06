@@ -271,6 +271,31 @@ function contiene(lista, texto, que) {
   });
 }
 
+// ================================================================ PRUEBA 07 · cambio de regla (revisión 2): factor por proveedor
+// La Verdulería tiene factor_pedido 1.5; Carnicería lo tiene vacío (→ 2, la regla de antes).
+{
+  const m = crearMundo({ inventario: 'pruebas/inventario_prueba_07.csv' });
+  m.subir('pruebas/ventas_prueba_07.csv');
+  m.correr();
+  const pedidos = m.correos.filter(c => c.asunto.includes('Pedido'));
+  const verd = pedidos.find(c => c.para === 'verduleria@ejemplo.com');
+  const carn = pedidos.find(c => c.para === 'carniceria@ejemplo.com');
+  prueba('T-18a', 'RF-12 (cambio)', 'Jitomate 2.745 kg, reorden 3, factor 1.5 → ⌈4.5 − 2.745⌉ = 2 kg (antes eran 4)', () => {
+    cerca(m.existencia('Jitomate'), 2.745, 'jitomate después de 5 sopas');
+    if (!verd || !verd.cuerpo.includes('Jitomate: 2 kg')) throw new Error('pedido Verdulería: ' + (verd ? verd.cuerpo : 'no llegó'));
+  });
+  prueba('T-18b', 'RF-12 (cambio)', 'En la misma corrida, el bistec (factor vacío) sigue con 2×: pedir 4 kg', () => {
+    if (!carn || !carn.cuerpo.includes('Bistec de res: 4 kg')) throw new Error('pedido Carnicería: ' + (carn ? carn.cuerpo : 'no llegó'));
+  });
+  prueba('T-18c', 'RF-12 (cambio)', 'Una hoja sin la columna factor_pedido sigue funcionando con 2× (prueba 03 sin cambios)', () => {
+    const viejo = crearMundo({ inventario: 'pruebas/inventario_prueba_03.csv' });
+    igual(viejo.hojas.inventario[0].includes('factor_pedido'), false, 'la hoja de la prueba 03 no tiene la columna');
+    viejo.subir('pruebas/ventas_prueba_03.csv');
+    viejo.correr();
+    contiene(viejo.correos.map(c => c.cuerpo), 'Queso fresco: 2 kg', 'pedido de queso con 2×');
+  });
+}
+
 // ================================================================ PRUEBA 04 y 05 · archivos con otro formato
 {
   const m = crearMundo();
