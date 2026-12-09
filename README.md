@@ -1,12 +1,22 @@
-
 # Segunda oportunidad – Caso 06: Restaurante
 
-**Cliente:** Restaurante (datos inventados).
+**Cliente:** Fonda Doña Sofi, fonda de comida mexicana casera (negocio y datos inventados).
 
-**Proceso 1:** Con las ventas del día descuenta del inventario los insumos de cada platillo según su receta.
+**Proceso 1:** con el CSV de ventas del día, descuenta del inventario los insumos de cada platillo según su receta, aplicando la merma y convirtiendo gramos a kg o piezas.
 
-**Proceso 2:** Cuando un insumo llega a su punto de reorden, genera los pedidos a proveedores agrupados por proveedor.
+**Proceso 2:** al terminar el Proceso 1, los insumos que llegaron a su punto de reorden se piden por correo, en un solo pedido por proveedor.
 
 **Alumna:** Angela Sofia Martinez Ortiz
 
 **Video:** (pendiente)
+
+**Herramienta:** Google Apps Script + Google Drive + Google Sheets + Gmail · Código en [`flujo/Codigo.gs`](flujo/Codigo.gs) · Pruebas: `npm test`
+
+| Misión | Archivo |
+|---|---|
+| 2. El negocio | [2-negocio.md](2-negocio.md) |
+| 3. Requisitos | [3-requisitos.md](3-requisitos.md) |
+| 4. Planos | [4-planos.md](4-planos.md) |
+| 5. Herramientas | [5-herramientas.md](5-herramientas.md) |
+| 6. Construcción | [flujo/](flujo/Codigo.gs) · [pruebas/](pruebas/README.md) · 6-cambio.md (pendiente) |
+| 7. Calidad | [7-calidad.md](7-calidad.md) |
