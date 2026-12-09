@@ -73,3 +73,7 @@ Si se borra la propiedad `CORREO_CARNICERIA`, el pedido no se envía ni se guard
 ## Propiedades del script que usa el flujo
 
 `CORREO_GERENTE`, `CORREO_CARNICERIA`, `CORREO_TORTILLERIA_MOLINO`, `CORREO_CREMERIA`, `CORREO_VERDULERIA` (Apps Script → Configuración del proyecto → Propiedades de la secuencia de comandos). Los valores no se suben al repositorio.
+
+## Prueba 06 · `ventas_prueba_06_bom.csv` · CSV guardado con Excel
+
+El archivo empieza con el carácter invisible BOM, usa fin de línea de Windows y trae «Gorditas de Chicharrón» con mayúscula y acento. **Esperado:** las 2 ventas se procesan y hay 0 excepciones.

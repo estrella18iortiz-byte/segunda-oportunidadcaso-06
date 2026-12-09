@@ -286,6 +286,17 @@ function contiene(lista, texto, que) {
   });
 }
 
+// ================================================================ PRUEBA 06 · CSV guardado con Excel (BOM, CRLF y mayúsculas/acentos)
+{
+  const m = crearMundo();
+  m.subir('pruebas/ventas_prueba_06_bom.csv');
+  m.correr();
+  prueba('T-03c', 'RF-02 RF-03', 'CSV de Excel con BOM y fin de línea Windows se lee bien', () => {
+    igual(m.filas('excepciones'), 0, 'excepciones');
+    igual(m.filas('ventas_procesadas'), 2, 'ventas procesadas');
+  });
+}
+
 // ================================================================ Falla provocada · proveedor sin correo
 {
   const m = crearMundo();
