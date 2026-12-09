@@ -86,7 +86,7 @@ function procesarArchivo(archivo, ejecucion) {
   // ¿Se puede leer? (archivo dañado → excepción)
   let filas;
   try {
-    const texto = archivo.getBlob().getDataAsString('UTF-8').replace(/^﻿/, '');
+    const texto = archivo.getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, '');   // quita el BOM que agrega Excel
     filas = Utilities.parseCsv(texto);
   } catch (e) {
     apartarArchivo(archivo, ejecucion, 'Archivo dañado: no se pudo leer');
@@ -401,7 +401,7 @@ function obtenerCarpeta(nombre) {
 
 // Compara nombres sin importar mayúsculas, acentos ni espacios extra
 function clave(texto) {
-  return String(texto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  return String(texto).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }
 
 function redondear(n) {
