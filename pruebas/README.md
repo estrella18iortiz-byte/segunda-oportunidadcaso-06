@@ -65,6 +65,22 @@ Inventario inicial: el de `datos/` (con la columna `factor_pedido`: 1.5 en Verdu
 **Esperado:** 2 correos de pedido: Carnicería (bistec 4 kg) y Verdulería (jitomate 2 kg).
 **T-18c:** la prueba 03 usa una hoja **sin** la columna `factor_pedido` y sigue pidiendo con 2×: el cambio no rompe lo que ya funcionaba.
 
+## Prueba del video · `ventas_video.csv`
+
+Se corre sobre el inventario que tenía la nube el 9-dic después de la prueba 07 (bistec y jitomate ya con pedido `pendiente`).
+
+| Folio | Qué prueba | Resultado esperado |
+|---|---|---|
+| V-0901 | 28 gorditas de chicharrón (con acento) | Chicharrón 4.326 → 1.968 (≤ 2) → pedido a Carnicería: ⌈2 × 2 − 1.968⌉ = **3 kg** |
+| V-0902 | 4 sopas de fideo | Fideo 5.75 → 4.75 (≤ 5) → pedido a Verdulería con factor 1.5: ⌈7.5 − 4.75⌉ = **3 piezas** |
+| V-0903 | 2 enchiladas | Se descuenta |
+| V-0904 | Tamales | Excepción «Platillo que no existe» |
+| V-0905 | Cantidad 0 | Excepción «Cantidad no válida» |
+| V-0906 | Fecha 10/12/2026 | Excepción «Fecha con formato equivocado» |
+| V-0901 (repetido) | Folio duplicado | Se ignora |
+
+**Esperado:** 3 ventas descontadas, 3 excepciones, 1 correo al gerente con las 3 excepciones, 2 correos de pedido (Carnicería: chicharrón 3 kg; Verdulería: fideo 3 piezas), bistec y jitomate «P2 ya pedido», bitácora hasta «fin · Terminado».
+
 ## Prueba 04 y 05 · archivos con otro formato (RF-03)
 
 | Archivo | Qué prueba | Resultado esperado |
