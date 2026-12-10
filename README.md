@@ -8,7 +8,7 @@
 
 **Alumna:** Angela Sofia Martinez Ortiz
 
-**Video:** (pendiente)
+**Video:** [Ver video (3 min)](https://drive.google.com/file/d/1fUC5eJNW6QwvXXrNtlf51g-uMNo9_F70/view?usp=sharing)
 
 **Herramienta:** Google Apps Script + Google Drive + Google Sheets + Gmail · Código en [`flujo/Codigo.gs`](flujo/Codigo.gs) · Pruebas: `npm test`
 
